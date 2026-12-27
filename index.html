@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Telusuri data penyewaan sepeda Capital Bikeshare di Washington, D.C. selama 2011–2012.">
+  <title>Kayuh | Penyewaan sepeda</title>
+  <link rel="icon" type="image/svg+xml" href="assets/kayuh.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/chart.umd.js"></script>
+  <script defer src="data/penyewaan.js"></script>
+  <script defer src="js/statistik.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="table" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M3 9h18M9 9v11M3 14.5h18"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5.5M12 7.5v.2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 1 1-11-11 7.3 7.3 0 0 0 11 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10.5h18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3.5 15v4a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-9m-6 0h6v6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4L3 8m14-4v16l4-4"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap header-inner">
+      <a class="logo" href="#ringkasan" aria-label="Kayuh, kembali ke ringkasan">
+        <img src="assets/kayuh.svg" width="42" height="35" alt="">Kayuh
+      </a>
+      <nav aria-label="Tampilan">
+        <a href="#ringkasan" aria-current="page"><svg class="icon"><use href="#grid"/></svg>Ringkasan</a>
+        <a href="#harian"><svg class="icon"><use href="#table"/></svg>Data harian</a>
+      </nav>
+      <div class="utilities">
+        <button id="about" aria-haspopup="dialog"><svg class="icon"><use href="#info"/></svg>Tentang data</button>
+        <span class="separator"></span>
+        <button id="theme" class="icon-btn" aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap">
+          <svg class="icon"><use href="#moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Penyewaan sepeda</h1>
+        <p class="location"><svg class="icon"><use href="#pin"/></svg>Washington, D.C.<span></span>Capital Bikeshare</p>
+      </div>
+      <div class="actions">
+        <label class="select year-select">
+          <svg class="icon"><use href="#calendar"/></svg>
+          <select id="year" aria-label="Periode penyewaan">
+            <option value="2012" selected>2012</option>
+            <option value="2011">2011</option>
+            <option value="all">2011–2012</option>
+          </select>
+          <svg class="icon chevron"><use href="#chevron"/></svg>
+        </label>
+        <button class="primary" id="export"><svg class="icon"><use href="#download"/></svg>Unduh CSV</button>
+      </div>
+    </div>
+
+    <section id="ringkasan" aria-label="Ringkasan penyewaan">
+      <div class="metrics" aria-live="polite">
+        <article class="card metric">
+          <img src="assets/sepeda.svg" width="200" height="136" alt="">
+          <h2>Total penyewaan</h2>
+          <p class="figure" id="total"></p>
+          <div class="note" id="total-note"></div>
+        </article>
+        <article class="card metric">
+          <img src="assets/kalender.svg" width="200" height="136" alt="">
+          <h2>Rata-rata per hari</h2>
+          <p class="figure" id="average"></p>
+          <div class="note" id="average-note"></div>
+        </article>
+        <article class="card metric">
+          <img src="assets/rekor.svg" width="200" height="136" alt="">
+          <h2>Rekor harian</h2>
+          <p class="figure" id="peak"></p>
+          <div class="note"><svg class="icon"><use href="#calendar"/></svg><span id="peak-date"></span></div>
+        </article>
+      </div>
+
+      <div class="charts">
+        <article class="card chart-panel trend-panel">
+          <div class="panel-top">
+            <h2>Tren penyewaan</h2>
+            <label class="select compact">
+              <select id="interval" aria-label="Interval tren penyewaan">
+                <option value="month">Bulanan</option>
+                <option value="quarter">Triwulanan</option>
+              </select>
+              <svg class="icon chevron"><use href="#chevron"/></svg>
+            </label>
+          </div>
+          <div class="legend" id="trend-legend"></div>
+          <div class="canvas-box line-box">
+            <canvas id="line" role="img" aria-label="Grafik garis tren penyewaan" aria-describedby="line-data"></canvas>
+          </div>
+          <div class="sr-only" id="line-data"></div>
+        </article>
+
+        <article class="card chart-panel pie-panel">
+          <div class="panel-top">
+            <h2>Komposisi penyewaan</h2>
+            <button class="icon-btn help" id="explain" aria-label="Penjelasan jenis pengguna" aria-haspopup="dialog">
+              <svg class="icon"><use href="#info"/></svg>
+            </button>
+          </div>
+          <div class="canvas-box pie-box">
+            <canvas id="pie" role="img" aria-label="Grafik lingkaran proporsi penyewaan menurut jenis pengguna" aria-describedby="pie-legend"></canvas>
+          </div>
+          <div id="pie-legend"></div>
+        </article>
+
+        <article class="card chart-panel bar-panel">
+          <div class="panel-top">
+            <h2 id="bar-title">Penyewaan menurut hari</h2>
+            <div class="segment" role="group" aria-label="Ukuran penyewaan menurut hari">
+              <button data-mode="mean" aria-pressed="true">Rata-rata</button>
+              <button data-mode="sum" aria-pressed="false">Total</button>
+            </div>
+          </div>
+          <p class="bar-note" id="bar-note"></p>
+          <div class="canvas-box bar-box">
+            <canvas id="bar" role="img" aria-label="Grafik batang penyewaan menurut hari" aria-describedby="bar-data"></canvas>
+          </div>
+          <div class="sr-only" id="bar-data"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="harian" hidden aria-label="Data harian">
+      <article class="card table-panel">
+        <div class="panel-top">
+          <h2>Data harian</h2>
+          <label class="select compact">
+            <select id="month" aria-label="Bulan pada tabel"><option value="">Semua bulan</option></select>
+            <svg class="icon chevron"><use href="#chevron"/></svg>
+          </label>
+        </div>
+        <div class="scroll-table" tabindex="0" role="region" aria-label="Rincian penyewaan harian">
+          <table>
+            <caption class="sr-only">Jumlah penyewaan per tanggal menurut jenis pengguna</caption>
+            <thead><tr>
+              <th scope="col"><button data-key="date">Tanggal</button></th>
+              <th scope="col">Hari</th>
+              <th scope="col"><button data-key="registered">Terdaftar</button></th>
+              <th scope="col"><button data-key="casual">Nonterdaftar</button></th>
+              <th scope="col"><button data-key="total">Total</button></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="page-count" aria-live="polite"></span>
+          <div>
+            <button class="icon-btn" id="prev" aria-label="Halaman sebelumnya"><svg class="icon"><use href="#chevron"/></svg></button>
+            <span id="page-number"></span>
+            <button class="icon-btn" id="next" aria-label="Halaman berikutnya"><svg class="icon"><use href="#chevron"/></svg></button>
+          </div>
+        </div>
+      </article>
+    </section>
+    <noscript>Aktifkan JavaScript di peramban untuk menampilkan data.</noscript>
+  </main>
+  <footer class="wrap">
+    <p>Sumber data · <a href="https://doi.org/10.24432/C5W894" target="_blank" rel="noopener noreferrer">UCI Machine Learning Repository</a></p>
+    <span>Capital Bikeshare · 2011–2012</span>
+  </footer>
+  <dialog id="details" aria-labelledby="dialog-title">
+    <div class="panel-top">
+      <h2 id="dialog-title">Tentang data</h2>
+      <form method="dialog"><button class="icon-btn" aria-label="Tutup"><svg class="icon"><use href="#close"/></svg></button></form>
+    </div>
+    <p>Data Capital Bikeshare mencakup 731 hari di Washington, D.C. dari 1 Januari 2011 sampai 31 Desember 2012.</p>
+    <h3>Cara membaca angka</h3>
+    <p>Setiap penyewaan dihitung satu kali. Satu pengguna dapat menyewa sepeda beberapa kali.</p>
+    <dl>
+      <dt>Terdaftar</dt><dd>Penyewaan oleh pengguna terdaftar (<code>registered</code>).</dd>
+      <dt>Nonterdaftar</dt><dd>Penyewaan oleh pengguna tanpa registrasi (<code>casual</code>).</dd>
+    </dl>
+    <p>Rata-rata harian adalah total penyewaan dibagi jumlah hari pada periode pilihan. Persentase perubahan memakai angka sebelum pembulatan.</p>
+    <h3>Sumber</h3>
+    <p>Hadi Fanaee-T (2013). <a href="https://doi.org/10.24432/C5W894" target="_blank" rel="noopener noreferrer">Bike Sharing</a>. UCI Machine Learning Repository. Berkas <code>day.csv</code>, lisensi <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
